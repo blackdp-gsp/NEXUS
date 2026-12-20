@@ -1,0 +1,22 @@
+PROJECT NEXUS - EASY WINDOWS START
+
+1. Extract the entire ZIP first. Do not run the files from inside the ZIP.
+2. Install 64-bit Python from https://www.python.org/downloads/ if needed.
+   Select "Add Python to PATH" during setup, then reopen any terminals.
+3. Double-click INSTALL_WINDOWS.bat. Stay connected to the internet and wait
+   until it says setup is complete. The Qt download can take several minutes.
+4. Double-click START_NEXUS.bat. Enter your MySQL password to connect, N to
+   skip MySQL, or Q to quit. Retry if the connection fails. The password is
+   hidden as you type. The desktop app opens maximized.
+5. Use FULL SCREEN beside WIDGETS and FEED or press F11. Use the same button
+   or F11 to exit full screen.
+6. On future launches use START_NEXUS.bat; installation is only needed once.
+
+The app requires internet for maps and feeds. Select N at startup to run without MySQL; tracking and activity logs are not
+saved. To connect and enable tracking, first read MYSQL_SETUP.txt.
+Browser-local settings and watchlists can still be saved.
+
+If setup fails, send the full error shown. Python and PySide6 require compatible
+64-bit Windows and Python releases. After changing Python, delete the .venv
+folder and rerun INSTALL_WINDOWS.bat to rebuild the virtual environment.
+For public web hosting, see PUBLISHING.md. The web host does not use Qt.

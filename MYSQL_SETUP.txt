@@ -1,0 +1,72 @@
+PROJECT NEXUS - OPTIONAL MYSQL TRACKING
+
+The app works without MySQL. Without a connected database, tracking positions
+and activity logs are NOT saved. The launcher asks whether to connect at each start.
+
+1. Install and start MySQL Server (not only MySQL Workbench). Install the app
+   dependencies with INSTALL_WINDOWS.bat. Internet is needed for live feeds.
+2. Open MySQL Workbench or the MySQL command line and create the database:
+
+       CREATE DATABASE IF NOT EXISTS godseye_db;
+
+   Use an account allowed to create tables and read, insert, update and delete
+   rows in that database. The default username is root; a dedicated account is
+   safer. Do not put your password in a submitted school project or share it.
+3. Double-click START_NEXUS.bat (or START_WITH_MYSQL.bat). Type the MySQL
+   password; input is hidden. On failure check the service, account, privileges
+   and database as well as the password, then retry. Enter N to skip storage or
+   Q to quit. N and Q alone are reserved and cannot be used as passwords.
+   The password stays in app process memory; it is not saved by the launcher.
+   Default user is root, host localhost, port 3306. Advanced users may set
+   NEXUS_DB_USER, NEXUS_DB_HOST, NEXUS_DB_PORT and NEXUS_DB_NAME
+   environment variables before starting the app.
+   Keep the console window open while the app runs.
+4. In PROJECT NEXUS, open the MySQL tab. If connected, sampled positions save
+   while the app is open: up to 300 loaded aircraft, 300 ships and 300
+   satellites per category every five minutes, rotating through loaded objects.
+   SAVE SAMPLE NOW is also available. Recording is not continuous or global.
+5. Enter an aircraft ICAO hex ID (e.g. A9B9E3), ship MMSI or satellite NORAD
+   ID in the MySQL tab and press LOAD HISTORY. PLAY shows recorded samples on
+   the map in order; CLEAR MAP removes the playback layer, not database rows.
+
+The app creates tables automatically in the existing database. It keeps position
+samples for 90 days, cleaning older rows at most once a day while tracking is
+running. Object metadata and activity logs are not automatically deleted. Back
+up any important data before using cleanup. UTC timestamps are used. Satellite
+positions are calculated TLE estimates. Some ship data is last known position
+sampled at collection time, not a new observation. Data might be incomplete,
+stale or wrong. Offline periods have no recorded points.
+
+The schema includes airports, ports and tracking_events for future data, but no
+source currently provides verified port-visit or arrival/departure events, so
+those analytics are not fabricated. Launch date, satellite status, departure
+ports and other unavailable fields remain NULL. Aircraft airline, model and route hints are saved when looked up while recording
+is enabled. The route is a possible schedule, not a confirmed flight plan. You can view stored counts and
+sampled daily activity, not complete world totals.
+
+Security: this app has no login. Tracking endpoints are enabled only with
+NEXUS_TRACKING=1, MySQL enabled, and requests coming from localhost. Keep them
+disabled for public hosting; a reverse proxy might make remote requests appear
+local. For remote access, add proper authentication and proxy controls first.
+No MySQL password is placed in HTML or JavaScript.
+
+Connection errors? Check the MySQL service, database name, account privileges,
+password and that port 3306 is available. The app will show offline/not saved.
+
+WINDOWS CONNECTION REFUSED (ERROR 2003 / 10061)
+This means nothing accepted the connection at the host and port shown. It is
+not evidence of a wrong password. Check that MySQL Server is installed and
+running (Workbench alone is not a server): Win+R, services.msc, find the
+MySQL service (often MySQL80 or MySQL), and start it. Do not change a service
+unless you recognise it. In Workbench open your existing connection settings
+and use Test Connection; note hostname, port and username. If it uses a
+different port, open Command Prompt in this folder and run, for example:
+
+    set NEXUS_DB_PORT=3307
+    START_NEXUS.bat
+
+Replace 3307 with your actual port. Set NEXUS_DB_HOST and NEXUS_DB_USER in
+the same way if needed. These settings apply only to that Command Prompt.
+After Workbench connects, create godseye_db as described above and retry the
+launcher. Do not share your password. If you use a remote server, check its
+address, network policy and MySQL account permissions with its administrator.

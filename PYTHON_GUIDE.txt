@@ -1,0 +1,29 @@
+PROJECT NEXUS - PYTHON CODE GUIDE
+
+The project has three Python files:
+
+1. database.py - optional MySQL connection, SQL tables, insert and history queries.
+   Start here. It uses variables, conditions, functions, tuples and exception
+   handling in a style close to Class 12 Python and database exercises.
+2. main.py - starts a local server and displays it inside a PySide6 window.
+   Qt classes, slots, signals and threads are required for the desktop GUI;
+   these parts go beyond the basic NCERT syllabus.
+3. server.py - Flask routes for data that still needs a backend.
+   Start with the fetch() and home() functions. Routes, JSON, API requests,
+   locks and background threads are necessary extra concepts. The long file
+   remains because the dashboard has many independent data sources and features.
+
+The JavaScript in index.html directly fetches USGS earthquakes, NASA events,
+NOAA space weather, Open-Meteo weather and air quality, Fintraffic and Open
+Waters vessels, ADSBDB aircraft details, and currency reference rates. These
+providers receive the browser IP. Open-Meteo receives selected coordinates;
+Open Waters receives areas/ship IDs, and ADSBDB receives aircraft identifiers.
+
+HTML, CSS and JavaScript make the interface and map; Python alone cannot
+replace the interactive dashboard without a major redesign. This is not
+claimed to contain only NCERT syllabus code. Readable code is more useful
+than squeezing many statements onto one line.
+
+MySQL is optional. The Windows starter asks for a password, or N to skip. Without MySQL, server-side activity logs are not saved.
+
+For the MySQL tracking schema and setup see MYSQL_SETUP.txt. Recording is opt-in.
