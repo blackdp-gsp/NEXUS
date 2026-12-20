@@ -6,7 +6,7 @@ Created by **Pragadeesh** · Project contributors: **Sedric Jude** and **Alden R
 
 PROJECT NEXUS is an educational application that brings selected aircraft, vessel, satellite, news, weather, camera and market information into one flat-map interface. It uses a Flask backend, a browser interface and an optional PySide6 desktop window. MySQL storage is optional.
 
-![PROJECT NEXUS dashboard](assets/dashboard.png)
+![PROJECT NEXUS dashboard](dashboard.png)
 
 *Screenshot from a local test. The test computer's clock was different; displayed timestamps, counts and headlines are examples, not verified current data.*
 
